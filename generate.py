@@ -7,7 +7,7 @@ import html
 
 SITE_DIR = os.path.dirname(os.path.abspath(__file__))
 QUESTIONS_DIR = os.path.join(SITE_DIR, "questions")
-ADSENSE_ID = "ca-pub-6327505164684489"
+ADSENSE_ID = ""  # AdSense removed: not approved (2026-11-02)
 AFFILIATE_TAG = "okuritegift-22"
 SITE_URL = "https://richend0913.github.io/mensetsu-guide"
 
@@ -1246,18 +1246,10 @@ def footer_html(is_sub=False):
 </footer>'''
 
 def adsense_script():
-    return f'''<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE_ID}" crossorigin="anonymous"></script>'''
+    return f''''''
 
 def ad_unit(slot="auto", fmt="auto"):
-    return f'''<div class="ad-space">
-    <ins class="adsbygoogle"
-         style="display:block"
-         data-ad-client="{ADSENSE_ID}"
-         data-ad-slot="{slot}"
-         data-ad-format="{fmt}"
-         data-full-width-responsive="true"></ins>
-    <script>(adsbygoogle = window.adsbygoogle || []).push({{}});</script>
-</div>'''
+    return f''''''
 
 # ─── Generate Question Pages ─────────────────────────────────────────
 
