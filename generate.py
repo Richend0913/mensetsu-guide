@@ -8,6 +8,7 @@ import html
 SITE_DIR = os.path.dirname(os.path.abspath(__file__))
 QUESTIONS_DIR = os.path.join(SITE_DIR, "questions")
 ADSENSE_ID = ""  # AdSense removed: not approved (2026-11-02)
+GA_TAG = '<script async src="https://www.googletagmanager.com/gtag/js?id=G-63VB4HT3T2"></script>\n<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag(\'js\',new Date());gtag(\'config\',\'G-63VB4HT3T2\',{page_area:\'mensetsu-guide\'});</script>'
 AFFILIATE_TAG = "okuritegift-22"
 SITE_URL = "https://richend0913.github.io/mensetsu-guide"
 
@@ -1318,6 +1319,7 @@ def generate_question_page(q):
     page = f'''<!DOCTYPE html>
 <html lang="ja">
 <head>
+{GA_TAG}
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>面接で「{q["title"]}」と聞かれたら？回答例とポイント | 面接対策ガイド</title>
@@ -1478,6 +1480,7 @@ def generate_index():
     index_html = f'''<!DOCTYPE html>
 <html lang="ja">
 <head>
+{GA_TAG}
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>面接対策ガイド | 面接質問の回答例・ポイント・NG例を徹底解説【2026年最新版】</title>
