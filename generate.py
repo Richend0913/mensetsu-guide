@@ -1251,6 +1251,38 @@ def adsense_script():
 def ad_unit(slot="auto", fmt="auto"):
     return f''''''
 
+# ─── A8.net 転職アフィリエイト ─────────────────────────────────────
+# shikaku-navi / salary-navi で稼働中の承認済み転職プログラムと同一素材（a8mat）を共有。
+# ※本来はサイト別リンク発行が推奨。オーナーがA8管理画面で mensetsu-guide 副サイト登録・
+#   サイト別リンクを発行したら A8_AFF_URL / A8_PIXEL を差し替えること。
+A8_AFF_URL = "https://px.a8.net/svt/ejp?a8mat=4B1D5G+9K4NIQ+5BJK+5ZEMP"
+A8_PIXEL = '<img border="0" width="1" height="1" src="https://www11.a8.net/0.gif?a8mat=4B1D5G+9K4NIQ+5BJK+5ZEMP" alt="">'
+
+
+def _aff_cta(title, sub, btn):
+    return (
+        '<div class="aff-cta" style="margin:22px 0;padding:18px;'
+        'background:linear-gradient(135deg,#1e3a8a,#2563eb);border-radius:12px;text-align:center;color:#fff">'
+        '<div style="text-align:right;font-size:10px;letter-spacing:.15em;opacity:.85">PR</div>'
+        f'<div style="font-size:17px;font-weight:bold;margin-bottom:6px">{title}</div>'
+        f'<div style="font-size:13px;margin-bottom:12px;opacity:.95">{sub}</div>'
+        f'<a href="{A8_AFF_URL}" rel="nofollow sponsored" target="_blank" '
+        'style="display:inline-block;background:#fff;color:#1e3a8a;padding:11px 26px;'
+        f'border-radius:8px;font-weight:bold;text-decoration:none">{btn} &rarr;</a></div>'
+    )
+
+
+# 配置は1ページ最大2箇所（導入部直後＝TOP / フッター直前＝BOTTOM）。中間の旧AdSense枠は空ける。
+AFF_CTA_TOP = _aff_cta(
+    "&#128221; 回答例を覚えるだけでは、面接は受かりません",
+    "面接で差がつくのは暗記量ではなく「プロの視点」での準備です。書類添削や模擬面接など、転職のプロのサポートを無料で活用しましょう。",
+    "無料で転職相談する")
+
+AFF_CTA_BOTTOM = _aff_cta(
+    "&#127919; プロと一緒に、内定までの準備を進めよう",
+    "あなたの強みを正しく評価してくれる求人や、面接で伝えるべきポイントは、プロに相談すると見えてきます。まずは無料相談から。",
+    "無料で相談してみる") + "\n" + A8_PIXEL
+
 # ─── Generate Question Pages ─────────────────────────────────────────
 
 def generate_question_page(q):
@@ -1298,7 +1330,6 @@ def generate_question_page(q):
     <meta name="twitter:card" content="summary">
     <link rel="canonical" href="{SITE_URL}/questions/{q["id"]}.html">
     <link rel="stylesheet" href="../css/style.css">
-    {adsense_script()}
     <script type="application/ld+json">{generate_jsonld(q)}</script>
     <script type="application/ld+json">{generate_breadcrumb_jsonld(q)}</script>
 </head>
@@ -1315,7 +1346,7 @@ def generate_question_page(q):
         <h1>面接で「{q["title"]}」と聞かれたら？</h1>
     </div>
 
-    {ad_unit()}
+    {AFF_CTA_TOP}
 
     <div class="content-card">
         <div class="content-card-header intent">質問の意図（面接官が本当に知りたいこと）</div>
@@ -1333,7 +1364,6 @@ def generate_question_page(q):
         </div>
     </div>
 
-    {ad_unit()}
 
     <div class="content-card">
         <div class="content-card-header good">良い回答例</div>
@@ -1347,7 +1377,6 @@ def generate_question_page(q):
         </div>
     </div>
 
-    {ad_unit()}
 
     <div class="content-card">
         <div class="content-card-header industry">業界別アドバイス</div>
@@ -1358,7 +1387,7 @@ def generate_question_page(q):
 
     {generate_affiliate_html()}
 
-    {ad_unit()}
+    {AFF_CTA_BOTTOM}
 
     {generate_service_html()}
 
@@ -1461,7 +1490,6 @@ def generate_index():
     <meta name="twitter:card" content="summary">
     <link rel="canonical" href="{SITE_URL}">
     <link rel="stylesheet" href="css/style.css">
-    {adsense_script()}
     <script type="application/ld+json">{website_jsonld}</script>
     <script type="application/ld+json">{faq_jsonld}</script>
 </head>
@@ -1487,7 +1515,7 @@ def generate_index():
     </div>
 </section>
 
-{ad_unit()}
+{AFF_CTA_TOP}
 
 <section class="section" id="categories">
     <div class="container">
@@ -1509,7 +1537,6 @@ def generate_index():
     </div>
 </section>
 
-{ad_unit()}
 
 <section class="section">
     <div class="container">
@@ -1517,7 +1544,6 @@ def generate_index():
     </div>
 </section>
 
-{ad_unit()}
 
 <section class="section">
     <div class="container">
@@ -1564,7 +1590,7 @@ def generate_index():
     </div>
 </section>
 
-{ad_unit()}
+{AFF_CTA_BOTTOM}
 
 <div style="background:linear-gradient(135deg,#eff6ff,#dbeafe);border:1px solid #bfdbfe;border-radius:12px;padding:20px;text-align:center;margin:24px 0;">
   <div style="font-size:.85rem;color:#1e40af;font-weight:600;margin-bottom:8px;">転職活動中の方へ</div>
